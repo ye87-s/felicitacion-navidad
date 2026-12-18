@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b25">
+  <title>Felices Fiestas | Yeseth</title>
+  <style>
+    :root {
+      --night: #101b25;
+      --night-soft: #172936;
+      --gold: #d8bd83;
+      --gold-light: #f0dfb5;
+      --cream: #f8f4eb;
+      --muted: #d6d5cf;
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 28px 16px;
+      color: var(--cream);
+      font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(216,189,131,.18), transparent 42%),
+        linear-gradient(145deg, #0b141c, var(--night) 52%, #182b36);
+      overflow-x: hidden;
+    }
+    .card {
+      position: relative;
+      isolation: isolate;
+      width: min(900px, 100%);
+      min-height: 650px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: clamp(42px, 8vw, 82px) clamp(22px, 7vw, 76px);
+      border: 1px solid rgba(216,189,131,.55);
+      outline: 1px solid rgba(216,189,131,.16);
+      outline-offset: 9px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.035), transparent 35%),
+        rgba(13, 26, 36, .72);
+      box-shadow: 0 28px 90px rgba(0,0,0,.38);
+      overflow: hidden;
+    }
+    .card::before, .card::after {
+      content: "";
+      position: absolute;
+      width: 250px; height: 250px;
+      border: 1px solid rgba(216,189,131,.16);
+      border-radius: 50%;
+      z-index: -1;
+    }
+    .card::before { top: -160px; left: -120px; }
+    .card::after { bottom: -170px; right: -120px; }
+    .eyebrow {
+      color: var(--gold);
+      font-size: .72rem;
+      letter-spacing: .34em;
+      text-transform: uppercase;
+      margin-bottom: 30px;
+    }
+    .ornament {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 auto 26px;
+      color: var(--gold);
+      font-size: 18px;
+    }
+    .ornament::before, .ornament::after {
+      content: "";
+      width: 54px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+    .ornament::after { transform: rotate(180deg); }
+    h1 {
+      margin: 0;
+      max-width: 720px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      font-size: clamp(3rem, 8vw, 6.2rem);
+      line-height: .98;
+      letter-spacing: -.045em;
+      color: var(--gold-light);
+      text-wrap: balance;
+    }
+    h1 span {
+      display: block;
+      margin-top: 13px;
+      font-size: .62em;
+      font-style: italic;
+      color: var(--cream);
+      letter-spacing: -.025em;
+    }
+    .year {
+      margin: 25px 0 0;
+      color: var(--gold);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.2rem, 3vw, 1.65rem);
+      letter-spacing: .32em;
+    }
+    .divider {
+      width: 72px;
+      height: 1px;
+      margin: 34px auto 28px;
+      background: var(--gold);
+      opacity: .8;
+    }
+    .message {
+      max-width: 570px;
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 2.2vw, 1.13rem);
+      line-height: 1.85;
+      font-weight: 300;
+    }
+    .signature {
+      margin-top: 34px;
+      color: var(--gold-light);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.65rem;
+      font-style: italic;
+    }
+    .signature small {
+      display: block;
+      margin-top: 8px;
+      color: var(--gold);
+      font: 600 .62rem "Avenir Next", Avenir, sans-serif;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
+    .stars {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .7;
+      background-image:
+        radial-gradient(2px 2px at 12% 18%, var(--gold-light) 50%, transparent 60%),
+        radial-gradient(1.5px 1.5px at 83% 22%, var(--gold-light) 50%, transparent 60%),
+        radial-gradient(1px 1px at 76% 76%, var(--gold-light) 50%, transparent 60%),
+        radial-gradient(2px 2px at 19% 82%, var(--gold-light) 50%, transparent 60%),
+        radial-gradient(1px 1px at 91% 55%, var(--gold-light) 50%, transparent 60%),
+        radial-gradient(1px 1px at 8% 55%, var(--gold-light) 50%, transparent 60%);
+    }
+    .snow {
+      position: absolute;
+      top: -10px;
+      color: rgba(240,223,181,.55);
+      font-size: 13px;
+      animation: fall linear infinite;
+      pointer-events: none;
+    }
+    @keyframes fall {
+      to { transform: translateY(720px) rotate(220deg); opacity: .08; }
+    }
+    .snow:nth-child(1) { left: 12%; animation-duration: 13s; }
+    .snow:nth-child(2) { left: 31%; animation-duration: 17s; animation-delay: -5s; font-size: 9px; }
+    .snow:nth-child(3) { left: 57%; animation-duration: 15s; animation-delay: -8s; }
+    .snow:nth-child(4) { left: 78%; animation-duration: 19s; animation-delay: -3s; font-size: 10px; }
+    .snow:nth-child(5) { left: 91%; animation-duration: 14s; animation-delay: -10s; }
+    @media (max-width: 520px) {
+      .card { min-height: 590px; }
+      .eyebrow { letter-spacing: .22em; }
+      .message { line-height: 1.7; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .snow { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="stars" aria-hidden="true"></div>
+    <div class="snow" aria-hidden="true">✦</div>
+    <div class="snow" aria-hidden="true">✧</div>
+    <div class="snow" aria-hidden="true">❄</div>
+    <div class="snow" aria-hidden="true">✦</div>
+    <div class="snow" aria-hidden="true">✧</div>
+
+    <div class="eyebrow">Un deseo especial en estas fechas</div>
+    <div class="ornament" aria-hidden="true">✧</div>
+    <h1>Feliz Navidad<span>y un próspero Año Nuevo</span></h1>
+    <p class="year">2026 · 2027</p>
+    <div class="divider"></div>
+    <p class="message">
+      Que esta Navidad esté llena de paz, alegría y momentos especiales. Que el 2027 llegue con mucha salud, amor, nuevos proyectos, grandes oportunidades y motivos para sonreír.
+      <br><br>
+      Que nunca falten los sueños por cumplir y las personas con quienes compartirlos. Te deseo lo mejor a ti y a tus seres queridos, hoy y siempre.
+      <br><br>
+      ¡Feliz Navidad y un extraordinario Año Nuevo!
+    </p>
+    <div class="signature">Yeseth Zárate</div>
+  </main>
+</body>
+</html>
